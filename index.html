@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Allura&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #1f2d1f;
+      text-align: center;
+
+      /* More zoomed OUT background */
+      background: url('img1.jpeg') no-repeat center top;
+      background-size: 80%; /* key fix */
+      background-position: center 25%;
+      background-color: #000;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.5);
+      z-index: -1;
+    }
+
+    .container {
+      width: 70%;
+      margin-left: 10%;
+      margin-top: 35px;
+      padding: 25px 20px;
+    }
+
+    .title {
+      font-family: 'Allura', cursive;
+      font-size: 4.5em;
+      color: #1e4d2b;
+    }
+
+    .subtitle {
+      letter-spacing: 2px;
+      margin: 10px 0;
+      font-size: 0.9em;
+    }
+
+    .name {
+      font-family: 'Allura', cursive;
+      font-size: 3.2em;
+      margin: 10px 0;
+      color: #1e4d2b;
+    }
+
+    .name span {
+      font-size: 1.6em;
+    }
+
+    .wed {
+      margin: 5px 0;
+      font-size: 1em;
+      color: #8b5e3c;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #8b5e3c;
+      margin: 10px auto;
+    }
+
+    .events {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    /* BOXES ADDED BACK (clean elegant style) */
+    .event-box {
+       width: 280px;
+       height: 140px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+
+      border-radius: 70px; /* THIS makes it oval */
+
+      border: 1px solid rgba(0,0,0,0.2);
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(6px);
+
+      padding: 15px;
+    }
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1em;
+      letter-spacing: 1px;
+      color: #8b5e3c;
+      margin-bottom: 10px;
+    }
+
+    .event-details {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.2em;
+      line-height: 1.6em;
+    }
+
+    .countdown {
+      display: flex;           /* ensures horizontal layout */
+      justify-content: center;
+      align-items: center;     /* aligns vertically */
+      gap: 15px;
+      margin-top: 0px;
+      transform: translateY(-20px);
+    }
+
+    .time-box {
+      width: 75px;
+      height: 75px;
+
+      display: inline-flex; /* IMPORTANT FIX */
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      border-radius: 12px;
+
+      border: 1px solid rgba(0,0,0,0.2);
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(6px);
+
+      margin: 5px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.4em;
+      font-weight: bold;
+      color: #1e4d2b;
+    }
+
+    .time-box small {
+      font-size: 0.7em;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="mainPage">
+
+    <div class="title">Save the Date</div>
+    <div class="subtitle">FOR THE MARRIAGE OF</div>
+
+    <div class="name"><span>A</span>len</div>
+    <div class="divider"></div>
+    <div class="wed">weds</div>
+    <div class="divider"></div>
+    <div class="name"><span>S</span>andra</div>
+
+    <div class="events">
+
+      <div class="event-box">
+        <div class="event-title">ENGAGEMENT</div>
+        <div class="event-details">
+          📅 January 2, 2027<br>
+          📍 Holy Family Forane Church, Ponkunnam
+        </div>
+      </div>
+
+      <div class="event-box">
+        <div class="event-title">WEDDING</div>
+        <div class="event-details">
+          📅 January 6, 2027<br>
+          📍 St. Sebastian's Church, Cheruvandoor
+        </div>
+      </div>
+
+    </div>
+
+    <div class="countdown">
+      <div class="time-box"><span id="days">0</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">0</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">0</span><small>Min</small></div>
+      <div class="time-box"><span id="seconds">0</span><small>Sec</small></div>
+    </div>
+
+  </div>
+
+  <script>
+    const weddingDate = new Date("2027-01-06T11:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
+
